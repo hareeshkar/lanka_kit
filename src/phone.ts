@@ -4,7 +4,7 @@ import {
   PhoneValidationSuccess,
   PhoneType,
   TelcoCarrier,
-} from './types';
+} from './types.js';
 
 /**
  * Mobile Carrier Prefix Mapping in Sri Lanka

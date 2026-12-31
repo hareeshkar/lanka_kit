@@ -4,7 +4,7 @@ import {
   NicResult,
   NicValidationError,
   NicValidationSuccess,
-} from './types';
+} from './types.js';
 
 /**
  * Month-day mapping according to Sri Lankan Department of Registration of Persons (DRP).

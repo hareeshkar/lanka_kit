@@ -1,4 +1,4 @@
-import { NicResult, NicValidationSuccess } from './types';
+import { NicResult, NicValidationSuccess } from './types.js';
 /**
  * Check if a given year is a leap year in the Gregorian calendar.
  */

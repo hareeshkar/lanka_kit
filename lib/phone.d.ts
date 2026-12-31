@@ -1,4 +1,4 @@
-import { PhoneResult } from './types';
+import { PhoneResult } from './types.js';
 /**
  * Cleans phone input by removing spaces, brackets, hyphens, and leading +
  */

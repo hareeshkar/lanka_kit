@@ -1,4 +1,4 @@
-import { LankaQrInfo } from './types';
+import { LankaQrInfo } from './types.js';
 /**
  * Computes EMVCo standard CRC-16 (CCITT, polynomial 0x1021, initial 0xFFFF)
  */

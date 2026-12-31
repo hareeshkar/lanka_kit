@@ -1,13 +1,13 @@
-import { validateNic, convertNic } from './nic';
-import { validatePhone } from './phone';
-import { searchLocations } from './geo';
-import { parseLankaQr } from './lankaqr';
-import { lookupBank, getBranches } from './banks';
-import { formatLkr, amountToWords } from './currency';
-import { validateVehiclePlate } from './vehicle';
-import { validatePassport, validateTin, validateBrn } from './identity-extra';
-import { validateDrivingLicense } from './license';
-import { normalizeSinhala, stripZwj, sanitizeSearchQuery } from './unicode';
+import { validateNic, convertNic } from './nic.js';
+import { validatePhone } from './phone.js';
+import { searchLocations } from './geo.js';
+import { parseLankaQr } from './lankaqr.js';
+import { lookupBank, getBranches } from './banks.js';
+import { formatLkr, amountToWords } from './currency.js';
+import { validateVehiclePlate } from './vehicle.js';
+import { validatePassport, validateTin, validateBrn } from './identity-extra.js';
+import { validateDrivingLicense } from './license.js';
+import { normalizeSinhala, stripZwj, sanitizeSearchQuery } from './unicode.js';
 
 // DOM Ready
 document.addEventListener('DOMContentLoaded', () => {
