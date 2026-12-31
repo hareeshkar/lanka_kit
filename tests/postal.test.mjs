@@ -105,3 +105,39 @@ test('the postal subpath declares no side effects, so bundlers can drop it when 
   assert.equal(pkg.sideEffects, false);
   assert.ok(pkg.exports['./postal'], 'missing ./postal export');
 });
+
+test('everyday spellings find the register name', () => {
+  const cases = [
+    ['negombo', 'Negambo'],
+    ['avissawella', 'Seethawakapura'],
+    ['tangalle', 'Tangalla'],
+    ['kattankudy', 'Kattankudi'],
+    ['pettah', 'Colombo 11'],
+    ['kollupitiya', 'Colombo 03'],
+  ];
+  for (const [typed, official] of cases) {
+    assert.ok(postal.searchCities(typed).some((c) => c.name_en === official), `searchCities ${typed}`);
+    assert.ok(searchLocations(typed).some((l) => l.city === official), `searchLocations ${typed}`);
+  }
+});
+
+test('alternate spellings work for district checks and pickers', () => {
+  assert.equal(postal.isListedCity('Gampaha', ' Negombo '), true);
+  assert.equal(postal.isListedCity('Kandy', 'Negombo'), false);
+  assert.deepEqual(postal.searchCitiesInDistrict('Gampaha', 'negombo').map((c) => c.name_en), ['Negambo']);
+  const negambo = postal.getCitiesByPostcode('11500')[0];
+  assert.deepEqual(postal.getCityAlternateNames(negambo), ['Negombo']);
+});
+
+test('points outside the town district were removed', () => {
+  // Tiriyai (Trincomalee) was stored in Colombo, Ambalangoda (Galle) near Horana.
+  for (const id of ['1832', '330']) {
+    assert.equal(postal.getCityCoordinates(postal.getCityById(id)), undefined, id);
+  }
+  assert.equal(postal.getAllCities().filter((c) => !postal.getCityCoordinates(c)).length, 236);
+});
+
+test('a point shared by several towns returns the lead post office first', () => {
+  const [nearest] = postal.findNearestCities({ latitude: 8.3113518, longitude: 80.4036508 });
+  assert.equal(nearest.city.name_en, 'Anuradhapura');
+});

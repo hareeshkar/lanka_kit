@@ -1,5 +1,6 @@
 import { DistrictInfo, PostalLocation } from './types.js';
 import { CITIES, DISTRICTS, PROVINCES } from './postal/data.js';
+import { ALT_NAMES } from './postal/alt-names.js';
 
 /**
  * 25 Administrative Districts of Sri Lanka mapped to their 9 Provinces.
@@ -65,8 +66,14 @@ export const SRI_LANKA_PROVINCES = [
  * Postal data (postcode -> post office -> district -> province) comes from the verified
  * Sri Lanka Post directory dataset in ./postal/data. It is built once, on first use.
  */
+interface PostalEntry {
+  location: PostalLocation;
+  /** Lowercased other spellings of the post-office name. */
+  alternates: string[];
+}
+
 interface PostalIndex {
-  all: PostalLocation[];
+  all: PostalEntry[];
   byPostcode: Map<string, PostalLocation>;
 }
 
@@ -80,7 +87,7 @@ const buildIndex = (): PostalIndex => {
       { name: d.name_en, province: provinceNameById.get(d.province_id) ?? '' },
     ]),
   );
-  const all: PostalLocation[] = [];
+  const all: PostalEntry[] = [];
   const byPostcode = new Map<string, PostalLocation>();
   for (const city of CITIES) {
     const district = districtById.get(city.district_id);
@@ -90,7 +97,7 @@ const buildIndex = (): PostalIndex => {
       district: district?.name ?? '',
       province: district?.province ?? '',
     };
-    all.push(location);
+    all.push({ location, alternates: (ALT_NAMES[city.id] ?? []).map((n) => n.toLowerCase()) });
     // A postcode can serve more than one post office; lookupPostalCode returns the first in dataset order.
     if (!byPostcode.has(city.postcode)) byPostcode.set(city.postcode, location);
   }
@@ -98,15 +105,6 @@ const buildIndex = (): PostalIndex => {
 };
 
 const getIndex = (): PostalIndex => (cachedIndex ??= buildIndex());
-
-/**
- * Alternative spellings that users type but the official register does not use.
- * Keys and values are lowercase. Searching for the key also searches for the value.
- * Malabe is printed as Malambe (postcode 10115) in the Sri Lanka Post directory.
- */
-const SEARCH_ALIASES: Record<string, string> = {
-  malabe: 'malambe',
-};
 
 /**
  * Look up location information by Sri Lankan postal code.
@@ -152,25 +150,21 @@ export function getDistrictsByProvince(provinceName: string): DistrictInfo[] {
 
 /**
  * Searches Sri Lankan post offices and postal codes by keyword.
- * Matches postcode, post-office name, district and province. One result per post office.
+ * Matches postcode, post-office name or a common other spelling of it (such as
+ * "Negombo" for "Negambo"), district and province. One result per post office.
  */
 export function searchLocations(query: string): PostalLocation[] {
   const q = query.trim().toLowerCase();
   if (!q) return [];
 
-  const terms = [q];
-  const alias = SEARCH_ALIASES[q];
-  if (alias) terms.push(alias);
-
   return getIndex()
-    .all.filter((loc) =>
-      terms.some(
-        (t) =>
-          loc.postalCode.includes(t) ||
-          loc.city.toLowerCase().includes(t) ||
-          loc.district.toLowerCase().includes(t) ||
-          loc.province.toLowerCase().includes(t)
-      )
+    .all.filter(
+      ({ location, alternates }) =>
+        location.postalCode.includes(q) ||
+        location.city.toLowerCase().includes(q) ||
+        alternates.some((n) => n.includes(q)) ||
+        location.district.toLowerCase().includes(q) ||
+        location.province.toLowerCase().includes(q)
     )
-    .map((loc) => ({ ...loc }));
+    .map(({ location }) => ({ ...location }));
 }

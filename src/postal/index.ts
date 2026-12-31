@@ -26,6 +26,7 @@ export {
   searchCities,
   getCityById,
   getCitiesByPostcode,
+  getCityAlternateNames,
 } from './cities.js';
 
 export { getCityCoordinates, getDistanceKm, findNearestCities } from './geo.js';

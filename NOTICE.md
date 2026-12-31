@@ -13,6 +13,10 @@ names, and district assignments against the following government source:
   scanned legend and Colombo zone table.
 - Sri Lanka Post postcode search (`slpost.gov.lk`), used as a second government source.
 
+Other spellings in `src/postal/alt-names.ts` come from the names in the earlier dataset, the area
+names in Wikipedia's [Areas of Colombo](https://en.wikipedia.org/wiki/Areas_of_Colombo), and
+common romanisations. They are used for search only.
+
 Rows that no government source confirmed were excluded. The directory is from
 2022, so later postcode changes are not reflected. This package is not
 affiliated with or endorsed by Sri Lanka Post.

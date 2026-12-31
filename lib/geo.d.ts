@@ -16,6 +16,7 @@ export declare function lookupPostalCode(postalCode: string | number): PostalLoc
 export declare function getDistrictsByProvince(provinceName: string): DistrictInfo[];
 /**
  * Searches Sri Lankan post offices and postal codes by keyword.
- * Matches postcode, post-office name, district and province. One result per post office.
+ * Matches postcode, post-office name or a common other spelling of it (such as
+ * "Negombo" for "Negambo"), district and province. One result per post office.
  */
 export declare function searchLocations(query: string): PostalLocation[];

@@ -1,7 +1,7 @@
 /**
  * GENERATED FILE. Do not edit by hand.
  *
- * Source: sri-lanka-postal-locations @ ad7a1d1 (MIT, by Hareeshkar Ravi).
+ * Source: sri-lanka-postal-locations @ d5b7313 (MIT, by Hareeshkar Ravi).
  * Postcodes, post-office names and district assignments are checked against the
  * Sri Lanka Post "Postal Code Directory" (2022 edition). Unconfirmed rows are excluded
  * upstream. See NOTICE.md and the postal section of the README.
