@@ -148,6 +148,9 @@ export function getDistrictsByProvince(provinceName: string): DistrictInfo[] {
   );
 }
 
+const isNamed = ({ location, alternates }: PostalEntry, q: string): boolean =>
+  location.city.toLowerCase() === q || alternates.includes(q);
+
 /**
  * Searches Sri Lankan post offices and postal codes by keyword.
  * Matches postcode, post-office name or a common other spelling of it (such as
@@ -166,5 +169,7 @@ export function searchLocations(query: string): PostalLocation[] {
         location.district.toLowerCase().includes(q) ||
         location.province.toLowerCase().includes(q)
     )
+    // Post offices named exactly what was typed come first.
+    .sort((a, b) => Number(isNamed(b, q)) - Number(isNamed(a, q)))
     .map(({ location }) => ({ ...location }));
 }

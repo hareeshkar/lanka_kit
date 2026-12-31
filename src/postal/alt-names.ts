@@ -1,7 +1,7 @@
 /**
  * GENERATED FILE. Do not edit by hand.
  *
- * Source: sri-lanka-postal-locations @ d5b7313 (MIT, by Hareeshkar Ravi).
+ * Source: sri-lanka-postal-locations @ 612cbe0 (MIT, by Hareeshkar Ravi).
  * Other English spellings by city id, for search only. See NOTICE.md.
  */
 export const ALT_NAMES: Readonly<Record<string, readonly string[]>> = {
@@ -18,7 +18,7 @@ export const ALT_NAMES: Readonly<Record<string, readonly string[]>> = {
   "85": ["Kapugallawa"],
   "108": ["Malwanagama"],
   "116": ["Mulkiriyawa"],
-  "118": ["Mutwal", "Modara", "Mattakkuliya", "Madampitiya"],
+  "118": ["Mutwal", "Modara", "Mattakkuliya", "Madampitiya", "Modera"],
   "127": ["Padavi Sritissapura"],
   "131": ["Pahala Maragahawe"],
   "142": ["Pihimbiyagolewa"],
@@ -61,6 +61,7 @@ export const ALT_NAMES: Readonly<Record<string, readonly string[]>> = {
   "455": ["Wanchawela"],
   "473": ["Biyagama IPZ"],
   "475": ["Bollete (WP)"],
+  "509": ["Ja Ela"],
   "519": ["Katunayake(FTZ)"],
   "540": ["Miriswatta"],
   "548": ["Negombo"],
@@ -204,7 +205,7 @@ export const ALT_NAMES: Readonly<Record<string, readonly string[]>> = {
   "1837": ["Colombo 1", "Fort", "Colombo Fort", "Kotuwa"],
   "1838": ["Colombo 3", "Kollupitiya", "Colpetty"],
   "1839": ["Colombo 4", "Bambalapitiya"],
-  "1840": ["Colombo 5", "Narahenpita", "Kirulapone", "Thimbirigasyaya"],
+  "1840": ["Colombo 5", "Narahenpita", "Kirulapone", "Thimbirigasyaya", "Kirulapana"],
   "1841": ["Colombo 7", "Cinnamon Gardens", "Kurunduwatte"],
   "1842": ["Colombo 9", "Dematagoda"],
   "1843": ["Maradana"],

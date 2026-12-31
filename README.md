@@ -203,7 +203,7 @@ lookupPostalCode('10100');
 searchLocations('Malabe');        // [{ postalCode: '10115', city: 'Malambe', ... }]
 searchLocations('Negombo');       // [{ postalCode: '11500', city: 'Negambo', ... }]
 getDistricts();                   // 25 districts, sorted, with province_id
-getCitiesByDistrictName('Galle'); // 96 post offices in Galle, with postcode and coordinates
+getCitiesByDistrictName('Galle'); // 96 post offices in Galle, with postcode and (for most) coordinates
 ```
 
 The postal data is a verified copy of the Sri Lanka Post *Postal Code Directory* (2022 edition).
@@ -211,8 +211,8 @@ Postcodes, post-office names and district assignments were checked against that 
 the Colombo zone table. Post offices that no government source confirmed are not included. The
 directory is from 2022, so later postcode changes are not reflected. Sinhala and Tamil names and
 coordinates are not in the government directory. They are blank for post offices added from it,
-and for 74 towns whose earlier point fell well outside their district. The remaining points are
-approximate, and some towns share one.
+and for 164 towns whose earlier point was wrong for their district. The remaining points are
+approximate, some towns share one, and a lookup can return a town in a neighbouring district.
 
 The register spells some towns differently from how people type them, so search and
 `isListedCity` also accept other spellings, such as "Avissawella" for "Seethawakapura" and

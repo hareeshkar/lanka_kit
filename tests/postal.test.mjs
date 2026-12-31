@@ -134,10 +134,17 @@ test('points outside the town district were removed', () => {
   for (const id of ['1832', '330']) {
     assert.equal(postal.getCityCoordinates(postal.getCityById(id)), undefined, id);
   }
-  assert.equal(postal.getAllCities().filter((c) => !postal.getCityCoordinates(c)).length, 236);
+  assert.equal(postal.getAllCities().filter((c) => !postal.getCityCoordinates(c)).length, 326);
 });
 
 test('a point shared by several towns returns the lead post office first', () => {
-  const [nearest] = postal.findNearestCities({ latitude: 8.3113518, longitude: 80.4036508 });
-  assert.equal(nearest.city.name_en, 'Anuradhapura');
+  // Ettale comes first in the data; Puttalam (61300) is the lead office at this point.
+  const [nearest] = postal.findNearestCities({ latitude: 8.0407913, longitude: 79.8386 });
+  assert.equal(nearest.city.name_en, 'Puttalam');
+});
+
+test('the post office named exactly what was typed comes first', () => {
+  assert.equal(postal.searchCities('Kotte', 1)[0].name_en, 'Sri Jayawardenapura');
+  assert.equal(searchLocations('Kotte')[0].city, 'Sri Jayawardenapura');
+  assert.equal(searchLocations('galle')[0].city, 'Galle');
 });

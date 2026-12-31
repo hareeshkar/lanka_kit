@@ -8,7 +8,9 @@ const sortByName = (cities: readonly SriLankaCity[]): SriLankaCity[] =>
 
 /**
  * Other English spellings for a town, such as "Negombo" for the register's "Negambo".
- * Empty for most towns. Search and `isListedCity` accept these.
+ * Empty for most towns. Search and `isListedCity` accept these. Some are
+ * spellings (including misprints) from version 1.0.0, kept so stored values still match,
+ * so do not show them to users as official names.
  */
 export const getCityAlternateNames = (city: SriLankaCity): string[] => [...(ALT_NAMES[city.id] ?? [])];
 
@@ -16,6 +18,14 @@ export const getCityAlternateNames = (city: SriLankaCity): string[] => [...(ALT_
 const nameIncludes = (city: SriLankaCity, query: string): boolean =>
   city.name_en.toLowerCase().includes(query) ||
   (ALT_NAMES[city.id]?.some((n) => n.toLowerCase().includes(query)) ?? false);
+
+/** Towns named exactly `query` (lowercase) come first, then the rest by name. */
+const sortByMatch = (cities: readonly SriLankaCity[], query: string): SriLankaCity[] => {
+  const isExact = (c: SriLankaCity): boolean =>
+    [c.name_en, ...getCityAlternateNames(c)].some((n) => n.toLowerCase() === query);
+  const sorted = sortByName(cities);
+  return [...sorted.filter(isExact), ...sorted.filter((c) => !isExact(c))];
+};
 
 export const getAllCities = (): SriLankaCity[] => sortByName(CITIES);
 
@@ -37,7 +47,10 @@ export const searchCitiesInDistrict = (districtNameEn: string, query: string): S
   const trimmedQuery = query.trim().toLowerCase();
   const cities = getCitiesByDistrictName(districtNameEn);
   if (!trimmedQuery) return cities;
-  return cities.filter((c) => nameIncludes(c, trimmedQuery));
+  return sortByMatch(
+    cities.filter((c) => nameIncludes(c, trimmedQuery)),
+    trimmedQuery,
+  );
 };
 
 /** Country-wide typeahead search, not scoped to a district. Matches name_en, an alternate spelling, or postcode. */
@@ -47,8 +60,9 @@ export const searchCities = (query: string, limit?: number): SriLankaCity[] => {
     const all = sortByName(CITIES);
     return typeof limit === 'number' ? all.slice(0, limit) : all;
   }
-  const matches = sortByName(
+  const matches = sortByMatch(
     CITIES.filter((c) => nameIncludes(c, trimmedQuery) || c.postcode.includes(trimmedQuery)),
+    trimmedQuery,
   );
   return typeof limit === 'number' ? matches.slice(0, limit) : matches;
 };

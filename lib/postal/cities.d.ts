@@ -1,7 +1,9 @@
 import type { SriLankaCity } from './types.js';
 /**
  * Other English spellings for a town, such as "Negombo" for the register's "Negambo".
- * Empty for most towns. Search and `isListedCity` accept these.
+ * Empty for most towns. Search and `isListedCity` accept these. Some are
+ * spellings (including misprints) from version 1.0.0, kept so stored values still match,
+ * so do not show them to users as official names.
  */
 export declare const getCityAlternateNames: (city: SriLankaCity) => string[];
 export declare const getAllCities: () => SriLankaCity[];
