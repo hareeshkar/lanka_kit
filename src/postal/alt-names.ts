@@ -1,7 +1,7 @@
 /**
  * GENERATED FILE. Do not edit by hand.
  *
- * Source: sri-lanka-postal-locations @ 612cbe0 (MIT, by Hareeshkar Ravi).
+ * Source: sri-lanka-postal-locations @ 56d1d53 (MIT, by Hareeshkar Ravi).
  * Other English spellings by city id, for search only. See NOTICE.md.
  */
 export const ALT_NAMES: Readonly<Record<string, readonly string[]>> = {

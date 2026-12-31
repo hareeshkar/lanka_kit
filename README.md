@@ -211,8 +211,8 @@ Postcodes, post-office names and district assignments were checked against that 
 the Colombo zone table. Post offices that no government source confirmed are not included. The
 directory is from 2022, so later postcode changes are not reflected. Sinhala and Tamil names and
 coordinates are not in the government directory. They are blank for post offices added from it,
-and for 164 towns whose earlier point was wrong for their district. The remaining points are
-approximate, some towns share one, and a lookup can return a town in a neighbouring district.
+and for 179 towns whose earlier point was wrong for their district. The remaining points are
+approximate, some towns share one, and a lookup can return a town in another district.
 
 The register spells some towns differently from how people type them, so search and
 `isListedCity` also accept other spellings, such as "Avissawella" for "Seethawakapura" and

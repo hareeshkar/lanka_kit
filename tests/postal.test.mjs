@@ -134,7 +134,7 @@ test('points outside the town district were removed', () => {
   for (const id of ['1832', '330']) {
     assert.equal(postal.getCityCoordinates(postal.getCityById(id)), undefined, id);
   }
-  assert.equal(postal.getAllCities().filter((c) => !postal.getCityCoordinates(c)).length, 326);
+  assert.equal(postal.getAllCities().filter((c) => !postal.getCityCoordinates(c)).length, 341);
 });
 
 test('a point shared by several towns returns the lead post office first', () => {
